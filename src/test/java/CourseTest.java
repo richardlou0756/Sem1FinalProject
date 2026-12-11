@@ -1,5 +1,7 @@
+import org.example.Address;
 import org.example.Course;
 import org.example.Department;
+import org.example.Student;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -163,5 +165,126 @@ public class CourseTest {
         Assertions.assertTrue(result.contains("Assignment weights valid: false"));
     }
 
+    // helper method
+    private Student makeStudent(String name, Department department) {
+        Address address = new Address(8, "Ste-Croix St", "Montreal",
+                Address.Province.QC, "H2X1Y4");
+        return new Student(name, Student.Gender.FEMALE, address, department);
+    }
 
+    /*
+    Test Cases for registerStudent():
+    1. new student -> true, course has 1 student
+    2. same student twice -> second call false, still 1 student
+    3. two diff students -> course has 2, in order
+     */
+
+    @Test
+    void testRegisterStudent_newStudent() {
+        Department department = new Department("Computer Science");
+        Course course = new Course("Intro to Programming", 3, department);
+        Student student = makeStudent("richard liu", department);
+        boolean expected = true;
+        boolean result = course.registerStudent(student);
+        Assertions.assertEquals(expected, result);
+        Assertions.assertEquals(1, course.getRegisteredStudents().size());
+    }
+
+    @Test
+    void testRegisterStudent_sameStudentTwice() {
+        Department department = new Department("Computer Science");
+        Course course = new Course("Intro to Programming", 3, department);
+        Student student = makeStudent("richard liu", department);
+        course.registerStudent(student);
+        boolean expected = false;
+        boolean result = course.registerStudent(student);
+        Assertions.assertEquals(expected, result);
+        Assertions.assertEquals(1, course.getRegisteredStudents().size());
+    }
+
+    @Test
+    void testRegisterStudent_twoDiffStudentsInOrder() {
+        Department department = new Department("Computer Science");
+        Course course = new Course("Intro to Programming", 3, department);
+        Student richard = makeStudent("richard liu", department);
+        Student kevin = makeStudent("kevin nguyen", department);
+        course.registerStudent(richard);
+        course.registerStudent(kevin);
+        Assertions.assertEquals(2, course.getRegisteredStudents().size());
+        Assertions.assertEquals(richard, course.getRegisteredStudents().get(0));
+        Assertions.assertEquals(kevin, course.getRegisteredStudents().get(1));
+    }
+
+    /*
+    Test Cases for calcStudentsAverage():
+    1. Midterm 40%, Exam 60% -> [86]
+    2. Ava 80%/90%, Ben 70%/60% -> [86, 64]
+    3. a null score -> counts as 0
+    4. no students -> []
+    5. no assignments, 1 student -> [0]
+     */
+
+    @Test
+    void testCalcStudentsAverage_oneStudent() {
+        Department department = new Department("Computer Science");
+        Course course = new Course("Intro to Programming", 3, department);
+        course.addAssignment("Midterm", 40);
+        course.addAssignment("Final Exam", 60);
+        course.registerStudent(makeStudent("richard liu", department));
+        course.getAssignments().get(0).getScores().set(0, 80);
+        course.getAssignments().get(1).getScores().set(0, 90);
+        int[] expected = {86};
+        int[] result = course.calcStudentsAverage();
+        Assertions.assertArrayEquals(expected, result);
+    }
+
+    @Test
+    void testCalcStudentsAverage_twoStudents() {
+        Department department = new Department("Computer Science");
+        Course course = new Course("Programming One", 3, department);
+        course.addAssignment("Midterm", 40);
+        course.addAssignment("Final Exam", 60);
+        course.registerStudent(makeStudent("richard liu", department));
+        course.registerStudent(makeStudent("kevin nguyen", department));
+        course.getAssignments().get(0).getScores().set(0, 80);
+        course.getAssignments().get(1).getScores().set(0, 90);
+        course.getAssignments().get(0).getScores().set(1, 70);
+        course.getAssignments().get(1).getScores().set(1, 60);
+        int[] expected = {86, 64};
+        int[] result = course.calcStudentsAverage();
+        Assertions.assertArrayEquals(expected, result);
+    }
+
+    @Test
+    void testCalcStudentsAverage_nullScore() {
+        Department department = new Department("Computer Science");
+        Course course = new Course("Intro to Programming", 3, department);
+        course.addAssignment("Midterm", 40);
+        course.addAssignment("Final Exam", 60);
+        course.registerStudent(makeStudent("richard liu", department));
+        course.getAssignments().get(1).getScores().set(0, 90);
+        int[] expected = {54};
+        int[] result = course.calcStudentsAverage();
+        Assertions.assertArrayEquals(expected, result);
+    }
+
+    @Test
+    void testCalcStudentsAverage_noStudents() {
+        Department department = new Department("Computer Science");
+        Course course = new Course("Intro to Programming", 3, department);
+        course.addAssignment("Super Duper Exam", 100);
+        int[] expected = {};
+        int[] result = course.calcStudentsAverage();
+        Assertions.assertArrayEquals(expected, result);
+    }
+
+    @Test
+    void testCalcStudentsAverage_noAssignments() {
+        Department department = new Department("Computer Science");
+        Course course = new Course("Intro to Programming", 3, department);
+        course.registerStudent(makeStudent("richard liu", department));
+        int[] expected = {0};
+        int[] result = course.calcStudentsAverage();
+        Assertions.assertArrayEquals(expected, result);
+    }
 }
