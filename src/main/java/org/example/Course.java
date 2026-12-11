@@ -31,6 +31,10 @@ public class Course {
         this.finalScores = new ArrayList<>();
     }
 
+    /**
+     * converts and sets a course name to title case if it isn't already
+     * @param courseName the inputted course name
+     */
     public void setCourseName(String courseName) {
         this.courseName = Util.toTitleCase(courseName);
     }
