@@ -118,4 +118,80 @@ public class Course {
             finalScores.set(i, averages[i]);
         }
     }
+
+    /**
+     * displays the scores of a course in a table, with the assignment averages
+     * and student weighted averages aka final scores.
+     */
+    public void displayScores() {
+        // Title
+        System.out.println("Course: " + courseName + " (" + courseId + ")");
+
+        // categorization header row for assignments/final score
+        System.out.printf("%-20s", "");
+        for (Assignment a : assignments) {
+            System.out.printf("%14s", a.getAssignmentName());
+        }
+        System.out.printf("%14s\n", "Final Score");
+
+        // one row per student
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            System.out.printf("%-20s", registeredStudents.get(i).getStudentName());
+            for (Assignment a : assignments) {
+                System.out.printf("%14s", scoreToText(a.getScores().get(i)));
+            }
+            System.out.printf("%14s%n", scoreToText(finalScores.get(i)));
+        }
+
+        // average row
+        System.out.printf("%-20s", "Average");
+        for (Assignment a : assignments) {
+            System.out.printf("%14d", Math.round(a.calcAssignmentAvg()));
+        }
+        System.out.println();
+    }
+
+    /**
+     * helper method for displayScores that turns a score into text
+     * @param score the score, which can be null
+     * @return the score as a string, or "-" if the score is null.
+     */
+    private String scoreToString(Integer score) {
+        if (score == null) {
+            return "-";
+        }
+        return "" + score;
+    }
+
+    /**
+     * converts a course to a simplified string
+     * @return a string with the course ID, name, credits and department name
+     */
+    public String toSimplifiedString() {
+        return "Course ID: " + courseId
+                + ", Name: " + courseName
+                + ", Credits: " + credits
+                + ", Department: " + department.getDepartmentName();
+    }
+
+    /**
+     * converts a course to a string that contains the courseId, the courseName,
+     * the credits, the departmentName the assignments,
+     * the registeredStudents (only the studentId, the studentName and the departmentName),
+     * and a line to show if the current isAssignmentWeightValid is valid or not.
+     * @return the detailed string of the course.
+     */
+    @Override
+    public String toString() {
+        String result = toSimplifiedString() + "\nAssignments:\n";
+        for (Assignment a : assignments) {
+            result = result + "  " + a + "\n";
+        }
+        result = result + "Registered Students:\n";
+        for (Student s : registeredStudents) {
+            result = result + "  " + s.toSimplifiedString() + "\n";
+        }
+        result = result + "Assignment weights valid: " + isAssignmentWeightValid();
+        return result;
+    }
 }
