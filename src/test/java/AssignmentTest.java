@@ -71,4 +71,36 @@ public class AssignmentTest {
         double result = assignment.calcAssignmentAvg();
         Assertions.assertEquals(expected, result, 0.001);
     }
+
+    /*
+    Test Cases for toString():
+    1. ("Quiz One", 10)      -> contains the name "Quiz One"
+    2. ("Quiz One", 10)      -> full string with ID, name and weight 10.0
+    3. ("Final Exam", 40.5)  -> contains the weight "40.5"
+    */
+
+    @Test
+    void testToString_containsName() {
+        Assignment assignment = new Assignment("Quiz One", 10);
+        String expected = "Quiz One";
+        String result = assignment.toString();
+        Assertions.assertTrue(result.contains(expected));
+    }
+
+    @Test
+    void testToString_fullString() {
+        Assignment assignment = new Assignment("Quiz One", 10);
+        String expected = "Assignment ID: " + assignment.getAssignmentId()
+                + ", Name: Quiz One, Weight: 10.0";
+        String result = assignment.toString();
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void testToString_containsWeight() {
+        Assignment assignment = new Assignment("Final Exam", 40.5);
+        String expected = "40.5";
+        String result = assignment.toString();
+        Assertions.assertTrue(result.contains(expected));
+    }
 }
