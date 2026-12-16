@@ -169,7 +169,7 @@ public class CourseTest {
     private Student makeStudent(String name, Department department) {
         Address address = new Address(8, "Ste-Croix St", "Montreal",
                 Address.Province.QC, "H2X1Y4");
-        return new Student(name, Student.Gender.FEMALE, address, department);
+        return new Student(name, Student.Gender.MALE, address, department);
     }
 
     /*
