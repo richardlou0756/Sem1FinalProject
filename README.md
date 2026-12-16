@@ -1,6 +1,7 @@
 # Intro to Programming - Final Project
 
 **Name:** Richard Lou
+
 **Student ID:** 2664696
 
 ## Description
