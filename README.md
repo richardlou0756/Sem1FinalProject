@@ -4,7 +4,7 @@
 
 **Student ID:** 2664696
 
-**THE EXTRA "-attribute" IN ADDRESS CLASS IN UML CLASS DIAGRAM IS A MISTAKE. PLEASE IGNORE IT."
+**THE EXTRA "-attribute" IN ADDRESS CLASS IN UML CLASS DIAGRAM IS A MISTAKE. PLEASE IGNORE IT.**
 
 ## Description
 A Java program that models a school system with students, departments,
