@@ -4,6 +4,8 @@
 
 **Student ID:** 2664696
 
+**THE EXTRA "-attribute" IN ADDRESS CLASS IN UML CLASS DIAGRAM IS A MISTAKE. PLEASE IGNORE IT."
+
 ## Description
 A Java program that models a school system with students, departments,
 courses, and assignments. Students can register in and drop courses,
